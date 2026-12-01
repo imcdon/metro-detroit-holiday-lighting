@@ -11,6 +11,7 @@ require_once __DIR__ . '/landing-pages.php';
 $site_name = 'Metro Detroit Holiday Lighting';
 $site_domain = 'metrodetroitholidaylighting.com';
 $site_url = 'https://metrodetroitholidaylighting.com';
+$gtm_container_id = 'GTM-59PM63NS';
 $site_tagline = 'Holiday magic, simplified.';
 $site_description = 'Owner-operated holiday lighting for Metro Detroit homes, businesses & HOAs. Design, install, care, takedown & storage. Free estimate. (248) 525-4715.';
 $company_name = 'Metro Detroit Holiday Lighting';

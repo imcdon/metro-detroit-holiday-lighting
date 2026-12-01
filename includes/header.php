@@ -17,6 +17,9 @@ $schema_home = $schema_home ?? false;
 $schema_faq = $schema_faq ?? false;
 $schema_breadcrumbs = $schema_breadcrumbs ?? null;
 $schema_service = $schema_service ?? null;
+$gtm_container_id = $gtm_container_id ?? '';
+$gtm_host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+$mdhl_load_gtm = $gtm_container_id !== '' && str_contains($gtm_host, 'metrodetroitholidaylighting.com');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -64,8 +67,19 @@ $schema_service = $schema_service ?? null;
         mdhl_print_json_ld(mdhl_schema_breadcrumbs($schema_breadcrumbs));
     }
     ?>
+    <?php if ($mdhl_load_gtm): ?>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=<?= htmlspecialchars($gtm_container_id) ?>"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+        </script>
+    <?php endif; ?>
 </head>
 <body<?= $body_class !== '' ? ' class="' . htmlspecialchars($body_class) . '"' : '' ?>>
+    <?php if ($mdhl_load_gtm): ?>
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<?= htmlspecialchars($gtm_container_id) ?>" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <?php endif; ?>
     <?php require __DIR__ . '/partials/webstar-staging-banner.php'; ?>
     <header class="site-header" id="site-header">
         <div class="header-inner">
